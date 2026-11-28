@@ -1,38 +1,57 @@
-import { Routes, Route, Link } from "react-router-dom";
-import Home from "./pages/Home";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
-import Cart from "./pages/Cart";
-import Auth from "./pages/Auth";
-import Orders from "./pages/Orders";
-import Admin from "./pages/Admin";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+function Navbar() {
+  const { user, logout } = useAuth();
+  return (
+    <header style={{ padding: "16px 24px", background: "#4b2639", color: "#fdfaf9", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+        <Link to="/" style={{ color: "#fdfaf9", fontWeight: "bold", textDecoration: "none" }}>
+          ALIS COSMETIX
+        </Link>
+        <Link to="/products" style={{ color: "#fdfaf9", textDecoration: "none" }}>
+          Products
+        </Link>
+      </div>
+
+      <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+        {user ? (
+          <>
+            <span>Hi, {user.fullName}</span>
+            <button onClick={logout} style={{ padding: "6px 12px", borderRadius: "4px", border: "none", cursor: "pointer" }}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" style={{ color: "#fdfaf9", textDecoration: "none" }}>Login</Link>
+            <Link to="/register" style={{ color: "#fdfaf9", textDecoration: "none" }}>Register</Link>
+          </>
+        )}
+      </div>
+    </header>
+  );
+}
 
 export default function App() {
   return (
-    <div>
-      <header className="main-header">
-        <Link to="/" className="brand-logo">ALIS COSMETIX</Link>
-        <nav className="main-nav">
-          <Link to="/">Home</Link>
-          <Link to="/products">Products</Link>
-          <Link to="/cart">Cart</Link>
-          <Link to="/orders">Orders</Link>
-          <Link to="/login">Login</Link>
-          <Link to="/admin">Admin</Link>
-        </nav>
-      </header>
-
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/products/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/login" element={<Auth />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/admin" element={<Admin />} />
-        </Routes>
-      </main>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <main style={{ padding: "24px", maxWidth: "1100px", margin: "0 auto" }}>
+          <Routes>
+            <Route path="/" element={<Products />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Routes>
+        </main>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

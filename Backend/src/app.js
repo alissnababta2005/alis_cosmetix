@@ -1,0 +1,25 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import productsRouter from "./routes/products.js";
+import authRouter from "./routes/auth.js";
+import cartRouter from "./routes/cart.js";
+
+export const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true, project: "ALIS COSMETIX" });
+});
+
+app.get("/api/about", (_req, res) => {
+  res.json({
+    name: "ALIS COSMETIX",
+    description: "Online store for makeup, skincare, and hair essentials.",
+  });
+});
+
+app.use("/api/auth", authRouter);
+app.use("/api", productsRouter);
+app.use("/api", cartRouter);
