@@ -1,11 +1,3 @@
-export default function Orders() {
-  return (
-    <div>
-      <h2 className="page-title">My Orders</h2>
-      <p>Your order history and tracking status will appear here.</p>
-    </div>
-  );
-}
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, formatJOD } from "../lib/api.js";
@@ -174,7 +166,6 @@ export default function Orders() {
         </div>
       )}
 
-      {/* عرض تفاصيل الطلب والخط الزمني */}
       {selectedDetails && (
         <section
           style={{

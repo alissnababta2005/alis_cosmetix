@@ -6,7 +6,6 @@ import {
   productVariants,
   categories,
   brands,
-  productImages,
 } from "../db/schema.js";
 
 const router = Router();
@@ -33,7 +32,6 @@ router.get("/brands", async (_req, res) => {
   }
 });
 
-// دالة مساعدة لربط المنتجات بمتغيراتها وصورها
 async function getEnrichedActiveProducts() {
   const allProducts = await db
     .select()
@@ -56,7 +54,7 @@ async function getEnrichedActiveProducts() {
   }));
 }
 
-// 1. المسار الأصلي (للتوافق الكامل مع الإصدارات السابقة)
+// 1. المسار الأصلي
 router.get("/products", async (req, res) => {
   try {
     const search = (req.query.search || "").trim().toLowerCase();
@@ -77,7 +75,7 @@ router.get("/products", async (req, res) => {
   }
 });
 
-// 2. مسار LAB 14 & 15 المحسّن: فلاتر متعددة + فرز + ترقيم صفحات (Pagination)
+// 2. مسار LAB 14 & 15 المحسّن
 router.get("/v2/products", async (req, res) => {
   try {
     const search = (req.query.search || "").trim().toLowerCase();
@@ -92,7 +90,6 @@ router.get("/v2/products", async (req, res) => {
 
     let items = await getEnrichedActiveProducts();
 
-    // تصفية البحث
     if (search) {
       items = items.filter(
         (p) =>
@@ -100,35 +97,22 @@ router.get("/v2/products", async (req, res) => {
           (p.description && p.description.toLowerCase().includes(search))
       );
     }
-
-    // تصفية الفئة
     if (categorySlug) {
       items = items.filter((p) => p.category?.slug === categorySlug);
     }
-
-    // تصفية العلامة التجارية
     if (brandId) {
       items = items.filter((p) => p.brandId === brandId);
     }
-
-    // تصفية التوفر في المخزون
     if (inStockOnly) {
       items = items.filter((p) => p.variants.some((v) => v.stockQty > 0));
     }
-
-    // تصفية السعر (بالفلس)
     if (minPriceFils != null && !Number.isNaN(minPriceFils)) {
-      items = items.filter((p) =>
-        p.variants.some((v) => v.priceFils >= minPriceFils)
-      );
+      items = items.filter((p) => p.variants.some((v) => v.priceFils >= minPriceFils));
     }
     if (maxPriceFils != null && !Number.isNaN(maxPriceFils)) {
-      items = items.filter((p) =>
-        p.variants.some((v) => v.priceFils <= maxPriceFils)
-      );
+      items = items.filter((p) => p.variants.some((v) => v.priceFils <= maxPriceFils));
     }
 
-    // الترتيب (Sort)
     const getMinPrice = (p) =>
       p.variants.length ? Math.min(...p.variants.map((v) => v.priceFils)) : 0;
 
@@ -140,7 +124,6 @@ router.get("/v2/products", async (req, res) => {
       items.sort((a, b) => b.id - a.id);
     }
 
-    // حساب الترقيم (Pagination)
     const total = items.length;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const safePage = Math.min(page, totalPages);
@@ -152,16 +135,8 @@ router.get("/v2/products", async (req, res) => {
 
     res.json({
       items: paginatedItems,
-      pagination: {
-        page: safePage,
-        pageSize,
-        total,
-        totalPages,
-      },
-      facets: {
-        categories: allCategories,
-        brands: allBrands,
-      },
+      pagination: { page: safePage, pageSize, total, totalPages },
+      facets: { categories: allCategories, brands: allBrands },
     });
   } catch (err) {
     console.error("V2 Products error:", err);
@@ -169,7 +144,7 @@ router.get("/v2/products", async (req, res) => {
   }
 });
 
-// 3. تفاصيل منتج واحد (مع صوره الإضافية ومتغيراته)
+// 3. تفاصيل منتج واحد
 router.get("/products/:id", async (req, res) => {
   try {
     const id = Number(req.params.id);
@@ -187,13 +162,7 @@ router.get("/products/:id", async (req, res) => {
       .from(productVariants)
       .where(eq(productVariants.productId, id));
 
-    const images = await db
-      .select()
-      .from(productImages)
-      .where(eq(productImages.productId, id))
-      .orderBy(asc(productImages.sortOrder));
-
-    res.json({ ...product, variants, images });
+    res.json({ ...product, variants, images: [] });
   } catch (err) {
     console.error("Product detail error:", err);
     res.status(500).json({ error: "Failed to load product details" });

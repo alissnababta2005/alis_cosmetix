@@ -4,11 +4,13 @@ import { Header } from "./components/Header";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
+import Wishlist from "./pages/Wishlist";
+import Cart from "./pages/Cart";
+import Orders from "./pages/Orders";
+import Admin from "./pages/Admin";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Cart from "./pages/Cart";
-import Admin from "./pages/Admin";
-import Wishlist from "./pages/Wishlist";
+
 function AppShell() {
   const { user, logout } = useAuth();
   return (
@@ -18,12 +20,12 @@ function AppShell() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/orders" element={<Orders />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/wishlist" element={<Wishlist/>} />
-        <Route path="/orders" element={<Orders/>} />
       </Routes>
       <footer className="site-footer">
         <div className="footer-inner">
