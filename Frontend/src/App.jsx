@@ -23,6 +23,7 @@ function AppShell() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/wishlist" element={<Wishlist/>} />
+        <Route path="/orders" element={<Orders/>} />
       </Routes>
       <footer className="site-footer">
         <div className="footer-inner">

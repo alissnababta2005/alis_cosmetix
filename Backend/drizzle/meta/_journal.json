@@ -29,6 +29,13 @@
       "when": 1796295295804,
       "tag": "0003_optimal_thunderbolt_ross",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796295859612,
+      "tag": "0004_clean_elektra",
+      "breakpoints": true
     }
   ]
 }
