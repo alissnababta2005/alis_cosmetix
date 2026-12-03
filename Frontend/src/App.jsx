@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Header } from "./components/Header";
 import Home from "./pages/Home";
@@ -22,17 +22,8 @@ function AppShell() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/orders" element={<Orders/>} />
       </Routes>
-    </>
-  );
-}
-
-export default function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <AppShell  <footer className="site-footer">
+      <footer className="site-footer">
         <div className="footer-inner">
           <div>
             <strong style={{ fontSize: "1.2rem", letterSpacing: "0.05em" }}>
@@ -45,9 +36,9 @@ export default function App() {
           <div>
             <strong>روابط سريعة</strong>
             <div style={{ display: "grid", gap: "6px", marginTop: "8px" }}>
-              <a href="/">الرئيسية</a>
-              <a href="/products">المتجر</a>
-              <a href="/cart">سلة التسوق</a>
+              <Link to="/">الرئيسية</Link>
+              <Link to="/products">المتجر</Link>
+              <Link to="/cart">سلة التسوق</Link>
             </div>
           </div>
         </div>
@@ -55,6 +46,15 @@ export default function App() {
           © 2026 ALIS COSMETIX — جميع الحقوق محفوظة (نسخة تدريبية).
         </div>
       </footer>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <AppShell />
       </BrowserRouter>
     </AuthProvider>
   );
