@@ -31,7 +31,9 @@ export function ProductCard({ product }) {
       </Link>
 
       <div className="card-content">
-        <p className="stock-label">{inStock ? "متوفر" : "نفد المخزون"}</p>
+        <p className={`stock-label ${inStock ? "stock-in" : "stock-out"}`}>
+          {inStock ? "متوفر في المخزون" : "نفد المخزون"}
+        </p>
         <h3>
           <Link to={`/products/${product.id}`}>{product.name}</Link>
         </h3>
@@ -39,7 +41,7 @@ export function ProductCard({ product }) {
           {priceVariant ? formatJOD(priceVariant.priceFils) : "غير متوفر"}
         </p>
         <Link className="button card-action" to={`/products/${product.id}`}>
-          عرض التفاصيل
+          اختيار الدرجة والتفاصيل
         </Link>
       </div>
     </article>

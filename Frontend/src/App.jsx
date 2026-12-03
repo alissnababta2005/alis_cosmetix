@@ -32,7 +32,29 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <AppShell />
+        <AppShell  <footer className="site-footer">
+        <div className="footer-inner">
+          <div>
+            <strong style={{ fontSize: "1.2rem", letterSpacing: "0.05em" }}>
+              ALIS COSMETIX
+            </strong>
+            <p style={{ opacity: 0.85, marginTop: "8px" }}>
+              متجر مستحضرات التجميل والعناية بالبشرة والشعر — الأردن.
+            </p>
+          </div>
+          <div>
+            <strong>روابط سريعة</strong>
+            <div style={{ display: "grid", gap: "6px", marginTop: "8px" }}>
+              <a href="/">الرئيسية</a>
+              <a href="/products">المتجر</a>
+              <a href="/cart">سلة التسوق</a>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          © 2026 ALIS COSMETIX — جميع الحقوق محفوظة (نسخة تدريبية).
+        </div>
+      </footer>
       </BrowserRouter>
     </AuthProvider>
   );
