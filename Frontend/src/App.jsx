@@ -22,6 +22,7 @@ function AppShell() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/orders" element={<Orders/>} />
       </Routes>
     </>
   );

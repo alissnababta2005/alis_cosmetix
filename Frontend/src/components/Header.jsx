@@ -33,9 +33,16 @@ export function Header({ user, onLogout }) {
           <NavLink to="/products" onClick={close}>
             المنتجات
           </NavLink>
-          <NavLink to="/cart" onClick={close}>
-            السلة
-          </NavLink>
+          {user && (
+            <>
+              <NavLink to="/cart" onClick={close}>
+                السلة
+              </NavLink>
+              <NavLink to="/orders" onClick={close}>
+                طلباتي
+              </NavLink>
+            </>
+          )}
           {user?.role === "admin" && (
             <NavLink to="/admin" onClick={close}>
               الإدارة
