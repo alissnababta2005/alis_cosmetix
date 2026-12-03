@@ -1,24 +1,47 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { formatJOD } from "../lib/api";
+import { formatJOD } from "../lib/api.js";
 
-export default function ProductCard({ product }) {
-  const minPriceFils =
-    product.variants && product.variants.length > 0
-      ? Math.min(...product.variants.map((v) => v.priceFils))
-      : 0;
+export function ProductCard({ product }) {
+  const [brokenImage, setBrokenImage] = useState(false);
+  const variants = product.variants ?? [];
+  const available = variants.find((v) => v.stockQty > 0);
+  const priceVariant = available ?? variants[0];
+  const inStock = Boolean(available);
 
   return (
-    <article className="product-card">
-      <img
-        src={product.imageUrl || "https://placehold.co/300x220/4b2639/fdfaf9?text=ALIS"}
-        alt={product.name}
-        style={{ width: "100%", height: "200px", objectFit: "cover", borderRadius: "8px" }}
-      />
-      <h3>{product.name}</h3>
-      <p style={{ color: "#4b2639", fontWeight: "bold" }}>{formatJOD(minPriceFils)}</p>
-      <Link to={`/products/${product.id}`} className="btn-primary">
-        View Details
+    <article className="product-card modern-card">
+      <Link
+        to={`/products/${product.id}`}
+        className="card-media"
+        aria-label={`عرض تفاصيل ${product.name}`}
+      >
+        {product.imageUrl && !brokenImage ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            loading="lazy"
+            onError={() => setBrokenImage(true)}
+          />
+        ) : (
+          <span className="image-placeholder" aria-hidden="true">
+            ALIS
+          </span>
+        )}
       </Link>
+
+      <div className="card-content">
+        <p className="stock-label">{inStock ? "متوفر" : "نفد المخزون"}</p>
+        <h3>
+          <Link to={`/products/${product.id}`}>{product.name}</Link>
+        </h3>
+        <p className="card-price">
+          {priceVariant ? formatJOD(priceVariant.priceFils) : "غير متوفر"}
+        </p>
+        <Link className="button card-action" to={`/products/${product.id}`}>
+          عرض التفاصيل
+        </Link>
+      </div>
     </article>
   );
 }

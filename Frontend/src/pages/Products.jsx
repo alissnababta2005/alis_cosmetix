@@ -1,81 +1,84 @@
-import { useState, useEffect } from "react";
-import { api } from "../lib/api";
-import ProductCard from "../components/ProductCard";
+import { useEffect, useState } from "react";
+import { api } from "../lib/api.js";
+import { ProductCard } from "../components/ProductCard.jsx";
+import { ProductSkeleton } from "../components/ProductSkeleton.jsx";
 
 export default function Products() {
   const [items, setItems] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    api("/categories")
-      .then(setCategories)
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
+    let active = true;
     setLoading(true);
     setError("");
 
-    const params = new URLSearchParams();
-    if (search.trim()) params.set("search", search.trim());
-    if (selectedCategory) params.set("category", selectedCategory);
+    const timer = setTimeout(() => {
+      api(`/products?search=${encodeURIComponent(query)}`)
+        .then((data) => {
+          if (active) setItems(data);
+        })
+        .catch((e) => {
+          if (active) setError(e.message);
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }, query ? 250 : 0);
 
-    const queryString = params.toString() ? `?${params.toString()}` : "";
-
-    api(`/products${queryString}`)
-      .then(setItems)
-      .catch((err) => setError(err.message || "Failed to load products"))
-      .finally(() => setLoading(false));
-  }, [search, selectedCategory]);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [query, retry]);
 
   return (
-    <section>
-      <h2>Our Collection</h2>
+    <main id="main-content" className="container">
+      <h1>تسوقي منتجات ALIS COSMETIX</h1>
 
-      <div style={{ display: "flex", gap: "12px", marginBottom: "24px", flexWrap: "wrap" }}>
+      <div className="search-bar">
+        <label htmlFor="product-search">ابحثي عن منتج</label>
         <input
+          id="product-search"
           type="search"
-          placeholder="Search products (e.g. Lipstick)..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          style={{ padding: "10px", borderRadius: "6px", border: "1px solid #ccc", minWidth: "240px" }}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="اسم المنتج"
         />
-
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          style={{ padding: "10px", borderRadius: "6px", border: "1px solid #ccc" }}
-        >
-          <option value="">All Categories</option>
-          {categories.map((cat) => (
-            <option key={cat.id} value={cat.slug}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
       </div>
 
-      {loading && <p>Loading products...</p>}
-
-      {!loading && error && (
-        <p style={{ color: "crimson", fontWeight: "bold" }}>Error: {error}</p>
-      )}
-
-      {!loading && !error && items.length === 0 && (
-        <p>No products found matching your criteria.</p>
-      )}
-
-      {!loading && !error && items.length > 0 && (
-        <div className="product-grid">
-          {items.map((product) => (
-            <ProductCard key={product.id} product={product} />
+      {loading ? (
+        <section className="product-grid" aria-label="جار تحميل المنتجات">
+          {Array.from({ length: 6 }, (_, i) => (
+            <ProductSkeleton key={i} />
           ))}
+        </section>
+      ) : error ? (
+        <div className="state-message" role="alert">
+          <h2>تعذر عرض المنتجات</h2>
+          <p>{error}</p>
+          <button
+            type="button"
+            className="button"
+            onClick={() => setRetry((x) => x + 1)}
+          >
+            إعادة المحاولة
+          </button>
         </div>
+      ) : items.length === 0 ? (
+        <div className="state-message">
+          <h2>لا توجد نتائج</h2>
+          <p>جربي كلمة بحث أخرى.</p>
+        </div>
+      ) : (
+        <section className="product-grid" aria-label="قائمة المنتجات">
+          {items.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </section>
       )}
-    </section>
+    </main>
   );
 }
