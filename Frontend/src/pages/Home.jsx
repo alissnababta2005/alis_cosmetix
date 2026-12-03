@@ -145,6 +145,38 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* 5. الأسئلة الشائعة وسياسات المتجر (LAB 21) */}
+      <section className="section-block" aria-label="الأسئلة الشائعة">
+        <div className="brand-story">
+          <h2 style={{ margin: "0 0 12px", color: "var(--alis-plum)" }}>
+            الأسئلة الشائعة وسياسات الطلب
+          </h2>
+          <details style={{ borderBottom: "1px solid var(--alis-border)", paddingBlock: "10px" }}>
+            <summary style={{ fontWeight: 700, cursor: "pointer" }}>
+              كيف يتم احتساب الأسعار والشحن؟
+            </summary>
+            <p style={{ color: "var(--alis-muted)", margin: "8px 0 0" }}>
+              جميع الأسعار معروضة بالدينار الأردني (JOD) شاملة الضريبة، والشحن التجريبي مجاني للطلبات بقيمة 35 دينار فأكثر.
+            </p>
+          </details>
+          <details style={{ borderBottom: "1px solid var(--alis-border)", paddingBlock: "10px" }}>
+            <summary style={{ fontWeight: 700, cursor: "pointer" }}>
+              هل يمكنني إلغاء الطلب بعد تأكيده؟
+            </summary>
+            <p style={{ color: "var(--alis-muted)", margin: "8px 0 0" }}>
+              نعم، يمكنكِ إلغاء الطلب من صفحة «طلباتي» طالما كانت حالته بانتظار المعالجة (Pending) أو قيد التجهيز (Processing).
+            </p>
+          </details>
+          <details style={{ paddingBlock: "10px" }}>
+            <summary style={{ fontWeight: 700, cursor: "pointer" }}>
+              ملاحظة حول درجات الألوان والنسخة التدريبية
+            </summary>
+            <p style={{ color: "var(--alis-muted)", margin: "8px 0 0" }}>
+              قد تختلف درجات الألوان بشكل طفيف حسب إعدادات الشاشة. هذه النسخة مخصصة للتدريب والتقييم التقني ولا تتضمن تحصيلًا ماليًا حقيقيًا.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
   );
 }
