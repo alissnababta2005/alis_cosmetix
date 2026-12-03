@@ -120,6 +120,9 @@ router.post("/checkout", async (req, res) => {
         cartItemId: cartItems.id,
         quantity: cartItems.quantity,
         variantId: productVariants.id,
+        sku: productVariants.sku,
+        shade: productVariants.shade,
+        sizeLabel: productVariants.sizeLabel,
         priceFils: productVariants.priceFils,
         stockQty: productVariants.stockQty,
         productName: products.name,
@@ -149,16 +152,21 @@ router.post("/checkout", async (req, res) => {
         userId: req.user.id,
         status: "pending",
         totalFils,
-        shippingAddress: `${shippingAddress.trim()} | Phone: ${phone.trim()}`,
+        addressSnapshot: `${shippingAddress.trim()} | Phone: ${phone.trim()}`,
       })
       .returning();
 
     for (const item of items) {
+      const variantLabel = [item.shade, item.sizeLabel].filter(Boolean).join(" - ") || "Standard";
+
       await db.insert(orderItems).values({
         orderId: order.id,
-        variantId: item.variantId,
+        sku: item.sku,
+        productName: item.productName,
+        variantLabel,
         quantity: item.quantity,
         unitPriceFils: item.priceFils,
+        lineTotalFils: item.priceFils * item.quantity,
       });
 
       await db

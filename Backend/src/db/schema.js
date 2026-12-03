@@ -90,6 +90,7 @@ export const orderItems = pgTable("order_items", {
     .notNull(),
   sku: text("sku").notNull(),
   productName: text("product_name").notNull(),
+  variantLabel: text("variant_label").notNull().default("Standard"),
   unitPriceFils: integer("unit_price_fils").notNull(),
   quantity: integer("quantity").notNull(),
   lineTotalFils: integer("line_total_fils").notNull(),

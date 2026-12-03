@@ -8,11 +8,12 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET;
+const isProd = process.env.NODE_ENV === "production";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: "lax",
-  secure: process.env.NODE_ENV === "production",
+  sameSite: isProd ? "none" : "lax",
+  secure: isProd,
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
 };
 
@@ -122,7 +123,11 @@ router.get("/me", requireAuth, async (req, res) => {
 
 // 4. تسجيل الخروج
 router.post("/logout", (_req, res) => {
-  res.clearCookie("alis_token", { httpOnly: true, sameSite: "lax" });
+  res.clearCookie("alis_token", {
+    httpOnly: true,
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
+  });
   res.json({ ok: true });
 });
 

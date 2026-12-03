@@ -4,6 +4,8 @@ import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Cart from "./pages/Cart";
+import Admin from "./pages/Admin";
 
 function Navbar() {
   const { user, logout } = useAuth();
@@ -16,6 +18,14 @@ function Navbar() {
         <Link to="/products" style={{ color: "#fdfaf9", textDecoration: "none" }}>
           Products
         </Link>
+        <Link to="/cart" style={{ color: "#fdfaf9", textDecoration: "none" }}>
+          Cart
+        </Link>
+        {user?.role === "admin" && (
+          <Link to="/admin" style={{ color: "#ffd166", fontWeight: "bold", textDecoration: "none" }}>
+            Admin
+          </Link>
+        )}
       </div>
 
       <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
@@ -47,6 +57,8 @@ export default function App() {
             <Route path="/" element={<Products />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
           </Routes>
