@@ -131,3 +131,35 @@ export const reviews = pgTable(
   },
   (t) => [uniqueIndex("reviews_user_product_uidx").on(t.userId, t.productId)]
 );
+export const coupons = pgTable("coupons", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(),
+  type: text("type").notNull(), // 'PERCENT' أو 'FIXED'
+  value: integer("value").notNull(), // نسبة مئوية مثلاً 15 أو مبلغ بالفلس مثلاً 3000
+  maxDiscountFils: integer("max_discount_fils"),
+  minSubtotalFils: integer("min_subtotal_fils").notNull().default(0),
+  usageLimit: integer("usage_limit"),
+  usedCount: integer("used_count").notNull().default(0),
+  active: boolean("active").notNull().default(true),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const shippingMethods = pgTable("shipping_methods", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  region: text("region").notNull(),
+  priceFils: integer("price_fils").notNull(),
+  active: boolean("active").notNull().default(true),
+});
+
+export const checkoutIdempotency = pgTable("checkout_idempotency", {
+  key: text("key").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  orderId: integer("order_id")
+    .notNull()
+    .references(() => orders.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

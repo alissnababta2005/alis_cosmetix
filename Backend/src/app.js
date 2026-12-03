@@ -6,6 +6,7 @@ import authRouter from "./routes/auth.js";
 import cartRouter from "./routes/cart.js";
 import adminRouter from "./routes/admin.js";
 import engagementRoutes from "./routes/engagement.js";
+import checkoutRoutes from "./routes/checkout.js";
 export const app = express();
 
 app.use(
@@ -33,3 +34,4 @@ app.use("/api", productsRouter);
 app.use("/api", cartRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api", engagementRoutes);
+app.use("/api", checkoutRoutes);
