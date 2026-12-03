@@ -137,6 +137,7 @@ export function Header({ user, onLogout }) {
             </NavLink>
             {user && (
               <>
+              <NavLink onClick="{close}" to="/wishlist">المفضلة</NavLink>
                 <NavLink to="/cart" onClick={close}>
                   السلة
                 </NavLink>

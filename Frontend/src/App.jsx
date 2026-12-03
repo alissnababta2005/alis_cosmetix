@@ -8,7 +8,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Cart from "./pages/Cart";
 import Admin from "./pages/Admin";
-
+import Wishlist from "./pages/Wishlist";
 function AppShell() {
   const { user, logout } = useAuth();
   return (
@@ -22,6 +22,7 @@ function AppShell() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/wishlist" element={<Wishlist/>} />
       </Routes>
       <footer className="site-footer">
         <div className="footer-inner">
